@@ -1,8 +1,4 @@
-/* =====================================================================
-   AIUB Stationery Store - database setup
-   Run this ONCE in SSMS, connected to  .\SQLEXPRESS  (Windows Authentication).
-   It is safe to run again: it only creates what is missing.
-   ===================================================================== */
+
 
 IF DB_ID(N'dbAIUBStore') IS NULL
     CREATE DATABASE dbAIUBStore;
