@@ -7,7 +7,7 @@ GO
 USE dbAIUBStore;
 GO
 
-/* ---------- Users ---------- */
+
 IF OBJECT_ID(N'dbo.tbl_users', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.tbl_users
@@ -23,7 +23,7 @@ BEGIN
 END
 GO
 
-/* ---------- Categories ---------- */
+
 IF OBJECT_ID(N'dbo.tbl_categories', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.tbl_categories
@@ -34,7 +34,7 @@ BEGIN
 END
 GO
 
-/* ---------- Products ---------- */
+
 IF OBJECT_ID(N'dbo.tbl_products', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.tbl_products
@@ -51,7 +51,7 @@ BEGIN
 END
 GO
 
-/* ---------- Dummy categories ---------- */
+
 INSERT INTO dbo.tbl_categories (CategoryName)
 SELECT v.Name
 FROM (VALUES (N'Pen'),
@@ -64,7 +64,7 @@ FROM (VALUES (N'Pen'),
 WHERE NOT EXISTS (SELECT 1 FROM dbo.tbl_categories c WHERE c.CategoryName = v.Name);
 GO
 
-/* ---------- Dummy products (only inserted when the products table is empty) ---------- */
+
 IF NOT EXISTS (SELECT 1 FROM dbo.tbl_products)
 BEGIN
     INSERT INTO dbo.tbl_products (ProductName, CategoryId, Price, StockQuantity, Description)
